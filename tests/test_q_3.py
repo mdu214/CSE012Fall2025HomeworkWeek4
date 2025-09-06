@@ -1,9 +1,7 @@
-import importlib
+import sys, os, importlib
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-def test_squares_1_to_20():
-    mod = importlib.import_module("q_3")
-    assert hasattr(mod, "squares_1_to_20")
-    res = mod.squares_1_to_20()
-    assert isinstance(res, list)
-    assert res[:5] == [1,4,9,16,25]
-    assert res[-1] == 400 and len(res) == 20
+q3 = importlib.import_module("q3")
+
+def test_generate_squares():
+    assert q3.generate_squares() == [i**2 for i in range(1, 21)]

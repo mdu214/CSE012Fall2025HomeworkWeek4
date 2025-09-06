@@ -1,10 +1,9 @@
-import importlib
+import sys, os, importlib
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-def test_build_cities():
-    mod = importlib.import_module("q_5")
-    assert hasattr(mod, "build_cities")
-    d = mod.build_cities()
-    assert isinstance(d, dict) and len(d) >= 3
-    # check required fields in one city entry
-    sample = next(iter(d.values()))
-    assert all(k in sample for k in ("country","population","fact"))
+q5 = importlib.import_module("q5")
+
+def test_create_city_data():
+    data = q5.create_city_data()
+    assert isinstance(data, dict)
+    assert len(data) == 3

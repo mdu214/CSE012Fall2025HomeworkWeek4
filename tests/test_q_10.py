@@ -1,7 +1,7 @@
-import importlib
+import sys, os, importlib
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+q10 = importlib.import_module("q10")
 
 def test_unique_values():
-    mod = importlib.import_module("q_10")
-    assert hasattr(mod, "unique_values")
-    s = mod.unique_values([1,2,2,3,1,4])
-    assert s == {1,2,3,4}
+    assert q10.unique_values([1, 2, 2, 3]) == {1, 2, 3}

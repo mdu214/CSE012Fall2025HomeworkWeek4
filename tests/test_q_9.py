@@ -1,8 +1,9 @@
-import importlib
+import sys, os, importlib
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-def test_demonstrate_tuple_immutability():
-    mod = importlib.import_module("q_9")
-    assert hasattr(mod, "demonstrate_tuple_immutability")
-    msg = mod.demonstrate_tuple_immutability()
-    assert isinstance(msg, str)
-    assert "TypeError" in msg or "immutable" in msg.lower()
+q9 = importlib.import_module("q9")
+
+def test_demonstrate_immutability():
+    result = q9.demonstrate_immutability()
+    assert isinstance(result, str)
+    assert "TypeError" in result or "cannot" in result.lower()

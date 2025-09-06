@@ -1,9 +1,12 @@
-import importlib
+import sys, os, importlib
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-def test_set_ops():
-    mod = importlib.import_module("q_11")
-    assert hasattr(mod, "set_ops")
-    u, i, d = mod.set_ops({1,2,3},{3,4,5})
-    assert u == {1,2,3,4,5}
-    assert i == {3}
-    assert d == {1,2}
+q11 = importlib.import_module("q11")
+
+def test_set_operations():
+    a = {1, 2, 3}
+    b = {2, 3, 4}
+    union, intersection, difference = q11.set_operations(a, b)
+    assert union == {1, 2, 3, 4}
+    assert intersection == {2, 3}
+    assert difference == {1}

@@ -1,9 +1,11 @@
-import importlib
+import sys, os, importlib
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-def test_dict_views():
-    mod = importlib.import_module("q_7")
-    assert hasattr(mod, "dict_views")
-    keys, values, items = mod.dict_views({"a":1,"b":2})
-    assert set(keys) == {"a","b"}
-    assert set(values) == {1,2}
-    assert set(items) == {("a",1),("b",2)}
+q7 = importlib.import_module("q7")
+
+def test_extract_dict_parts():
+    d = {"a": 1, "b": 2}
+    keys, values, items = q7.extract_dict_parts(d)
+    assert keys == ["a", "b"]
+    assert values == [1, 2]
+    assert items == [("a", 1), ("b", 2)]

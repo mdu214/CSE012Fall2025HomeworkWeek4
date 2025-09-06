@@ -1,8 +1,7 @@
-import importlib
+import sys, os, importlib
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-def test_dedupe_with_set():
-    mod = importlib.import_module("q_12")
-    assert hasattr(mod, "dedupe_with_set")
-    out = mod.dedupe_with_set([1,1,2,2,3,4,4,5])
-    assert set(out) == {1,2,3,4,5}
-    assert len(out) == 5
+q12 = importlib.import_module("q12")
+
+def test_remove_duplicates():
+    assert q12.remove_duplicates([1, 2, 2, 3]) == [1, 2, 3]

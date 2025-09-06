@@ -1,8 +1,7 @@
-import importlib
+import sys, os, importlib
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-def test_cubes_1_to_10():
-    mod = importlib.import_module("q_6")
-    assert hasattr(mod, "cubes_1_to_10")
-    d = mod.cubes_1_to_10()
-    assert isinstance(d, dict)
-    assert d[1] == 1 and d[10] == 1000
+q6 = importlib.import_module("q6")
+
+def test_cube_map():
+    assert q6.cube_map() == {i: i**3 for i in range(1, 11)}

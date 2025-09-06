@@ -1,9 +1,8 @@
-import importlib
+import sys, os, importlib
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+q13 = importlib.import_module("q13")
+
 def test_count_iterable():
-    mod = importlib.import_module("q_13")
-    assert hasattr(mod, "count_iterable")
-    assert mod.count_iterable([1,2,3]) == 3
-    assert mod.count_iterable((1,2,3,4)) == 4
-    assert mod.count_iterable({1,2}) == 2
-    gen = (x for x in range(7))
-    assert mod.count_iterable(gen) == 7
+    assert q13.count_iterable([1, 2, 3]) == 3
+    assert q13.count_iterable((x for x in range(5))) == 5

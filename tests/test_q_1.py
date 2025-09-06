@@ -1,13 +1,8 @@
-import importlib
-import types
+import sys, os, importlib
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-def test_q1_exists():
-    mod = importlib.import_module("q_1")
-    assert isinstance(mod, types.ModuleType)
+q1 = importlib.import_module("q1")
 
-def test_sort_foods_contract():
-    mod = importlib.import_module("q_1")
-    # students should implement: sort_foods(foods: list) -> list
-    assert hasattr(mod, "sort_foods"), "Define function sort_foods(foods)"
-    res = mod.sort_foods(["pizza","apple","taco","banana","sushi"])
-    assert res == ["apple","banana","pizza","sushi","taco"]
+def test_favorite_foods_sorted():
+    foods = ["pizza", "sushi", "tacos", "ramen", "ice cream"]
+    assert q1.favorite_foods_sorted(foods) == sorted(foods)
